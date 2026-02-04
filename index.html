@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير أداء متجر SHEETH | Ryfaq Agency - فبراير 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- 
+        NARRATIVE PLAN:
+        1. Updated Date: Changed report context to February 2026.
+        2. Enhanced Visuals: Retained keyframe animations for slide-ins, scales, and floating effects.
+        3. Dynamic Counters: JavaScript to animate numbers (782, 718.6k) on scroll.
+        4. Modern UI: Glassmorphism combined with deep green (#3E8363) and white accents.
+    -->
+
+    <style>
+        :root {
+            --brand-green: #3E8363;
+            --accent-glow: rgba(255, 255, 255, 0.15);
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--brand-green);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 2rem;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Motion Animations */
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.1); }
+            50% { box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.2); }
+        }
+
+        .reveal-node {
+            opacity: 0;
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal-node.active {
+            opacity: 1;
+            animation: reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Floating Watermark */
+        .watermark {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 100;
+            animation: float 4s ease-in-out infinite;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 10px;
+            border-radius: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            width: 85px;
+            height: 85px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .watermark img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0.8rem;
+        }
+
+        .logo-box {
+            width: 140px;
+            height: 140px;
+            border-radius: 2rem;
+            border: 4px solid rgba(255,255,255,0.2);
+            overflow: hidden;
+            margin: auto;
+            animation: pulse-glow 3s infinite;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+        }
+
+        /* Counter Styling */
+        .counter-value {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Roadmap Line */
+        .roadmap-line {
+            position: absolute;
+            right: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.3), transparent);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-12">
+
+    <!-- Floating Watermark -->
+    <a href="https://ryfaq.sa/" target="_blank" class="watermark" title="Ryfaq Agency">
+        <img src="https://i.ibb.co/wZFBB0zZ/file.jpg" alt="Ryfaq Watermark">
+    </a>
+
+    <!-- Header Section -->
+    <header class="max-w-6xl mx-auto text-center mb-24 reveal-node">
+        <div class="logo-box mb-8">
+            <img src="https://i.ibb.co/wZFBB0zZ/file.jpg" alt="Logo" class="w-full h-full object-cover">
+        </div>
+        <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tight bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
+            تقرير أداء متجر SHEETH
+        </h1>
+        <p class="text-xl md:text-3xl font-light opacity-70">بواسطة Ryfaq Agency | فبراير 2026</p>
+    </header>
+
+    <main class="max-w-6xl mx-auto space-y-32">
+
+        <!-- Executive Summary -->
+        <section class="reveal-node">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-stretch">
+                <div class="lg:col-span-2 glass-card p-10 flex flex-col justify-center">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="text-4xl">💎</span>
+                        <h2 class="text-3xl font-extrabold">الملخص التنفيذي</h2>
+                    </div>
+                    <p class="text-xl leading-relaxed opacity-90 font-light">
+                        استناداً إلى البيانات المحللة، يمر متجر <span class="font-bold text-white border-b-2 border-white/30">SHEETH</span> بمرحلة نمو محورية. 
+                        الوصول إلى <span class="font-bold">782 زيارة</span> شهرياً هو مؤشر قوة، ولكن التحديات التقنية في سرعة الاستجابة للهواتف تعيق التحويل الكامل للطلبات. 
+                        الفرصة الأكبر تكمن في زخم "تيك توك" الذي يحتاج إلى مسار تحويل مباشر وأكثر سلاسة.
+                    </p>
+                </div>
+                <div class="glass-card p-12 flex flex-col items-center justify-center text-center bg-white/5 border-white/20">
+                    <div class="text-8xl font-black mb-2 counter-value" data-target="782">0</div>
+                    <div class="text-xl font-bold opacity-60 tracking-widest">زيارة شهرياً</div>
+                    <div class="mt-8 px-6 py-2 bg-white/10 rounded-full text-sm font-bold border border-white/20">
+                        نمو إيجابي مستمر ✨
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Web Performance -->
+        <section class="reveal-node">
+            <div class="flex items-center gap-6 mb-12">
+                <h2 class="text-4xl font-black">تحليل الأداء التقني</h2>
+                <div class="flex-grow h-px bg-gradient-to-l from-white/20 to-transparent"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="glass-card p-10">
+                    <h3 class="text-xl font-bold mb-8 text-center opacity-80">مؤشر سرعة الجوال</h3>
+                    <div class="chart-container">
+                        <canvas id="perfChart"></canvas>
+                    </div>
+                    <div class="text-center mt-6">
+                        <span class="text-amber-400 font-bold px-4 py-1 bg-amber-400/10 rounded-lg border border-amber-400/30">تحذير: أداء متوسط (51%)</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-10">
+                    <h3 class="text-xl font-bold mb-8 text-center opacity-80">مقاييس تجربة المستخدم (Core Web Vitals)</h3>
+                    <div class="chart-container">
+                        <canvas id="vitalsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staggered Technical Cards -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-8">
+                <div class="glass-card p-8 border-r-4 border-amber-500 reveal-node">
+                    <div class="text-3xl mb-4">🚫</div>
+                    <h4 class="font-black text-lg mb-2">الفهرسة</h4>
+                    <p class="text-sm opacity-70">عراقيل في ملف robots.txt تمنع محركات البحث من رؤية كامل المتجر.</p>
+                </div>
+                <div class="glass-card p-8 border-r-4 border-amber-500 reveal-node" style="transition-delay: 0.1s;">
+                    <div class="text-3xl mb-4">🏷️</div>
+                    <h4 class="font-black text-lg mb-2">عناوين H1</h4>
+                    <p class="text-sm opacity-70">تكرار العناوين الرئيسية يشتت خوارزميات البحث ويقلل الظهور العضوي.</p>
+                </div>
+                <div class="glass-card p-8 border-r-4 border-amber-500 reveal-node" style="transition-delay: 0.2s;">
+                    <div class="text-3xl mb-4">📑</div>
+                    <h4 class="font-black text-lg mb-2">وصف الميتا</h4>
+                    <p class="text-sm opacity-70">فقدان الأوصاف الجذابة للمنتجات يضيع فرص النقر المجانية من جوجل.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Traffic & SEO -->
+        <section class="reveal-node">
+            <div class="flex items-center gap-6 mb-12">
+                <h2 class="text-4xl font-black">السيو وسلوك المستخدم</h2>
+                <div class="flex-grow h-px bg-gradient-to-l from-white/20 to-transparent"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
+                <div class="lg:col-span-1 glass-card p-8 flex flex-col items-center">
+                    <h3 class="font-bold mb-8 opacity-60">معدل الارتداد</h3>
+                    <div class="chart-container" style="height: 180px;">
+                        <canvas id="bounceChart"></canvas>
+                    </div>
+                    <div class="text-3xl font-black mt-4 text-emerald-400">32.76%</div>
+                </div>
+                
+                <div class="lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="glass-card p-10 flex justify-between items-center group">
+                        <div>
+                            <div class="text-5xl font-black group-hover:text-emerald-400 transition-colors">56 ثانية</div>
+                            <div class="opacity-60 font-bold">مدة الزيارة</div>
+                        </div>
+                        <div class="text-4xl opacity-20">⏳</div>
+                    </div>
+                    <div class="glass-card p-10 flex justify-between items-center group">
+                        <div>
+                            <div class="text-5xl font-black group-hover:text-emerald-400 transition-colors">2.42</div>
+                            <div class="opacity-60 font-bold">صفحة / زيارة</div>
+                        </div>
+                        <div class="text-4xl opacity-20">📄</div>
+                    </div>
+                    <div class="lg:col-span-2 glass-card p-10 bg-gradient-to-r from-amber-500/10 to-transparent flex items-center gap-10">
+                        <div class="text-8xl font-black text-amber-500/40">05</div>
+                        <div>
+                            <h4 class="text-2xl font-black mb-2">الروابط الخلفية (Backlinks)</h4>
+                            <p class="opacity-70">سلطة الدومين ضعيفة جداً. أنت بحاجة لبناء روابط خارجية قوية لرفع ترتيبك في الصفحة الأولى.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Media Impact -->
+        <section class="reveal-node">
+            <div class="flex items-center gap-6 mb-12">
+                <h2 class="text-4xl font-black">قوة التواصل الاجتماعي</h2>
+                <div class="flex-grow h-px bg-gradient-to-l from-white/20 to-transparent"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="glass-card p-10">
+                    <h3 class="text-xl font-bold mb-8 text-center opacity-80">توزع المتابعين</h3>
+                    <div class="chart-container">
+                        <canvas id="socialFollowers"></canvas>
+                    </div>
+                </div>
+                <div class="glass-card p-10">
+                    <h3 class="text-xl font-bold mb-8 text-center opacity-80">إجمالي التفاعل (الإعجابات)</h3>
+                    <div class="chart-container">
+                        <canvas id="socialEngagement"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 glass-card p-12 bg-gradient-to-br from-fuchsia-600/30 via-transparent to-transparent border-fuchsia-500/40 relative overflow-hidden group">
+                <div class="absolute -right-10 -top-10 text-9xl opacity-10 group-hover:scale-110 transition-transform duration-700">🚀</div>
+                <div class="relative z-10 flex flex-col md:flex-row items-center gap-10">
+                    <div class="text-8xl">🎬</div>
+                    <div class="text-center md:text-right">
+                        <h3 class="text-4xl font-black mb-4">قنبلة الـ TikTok</h3>
+                        <p class="text-xl font-light opacity-90 leading-relaxed">
+                            بأكثر من <span class="font-bold text-fuchsia-400">718 ألف إعجاب</span>، يمتلك المتجر أصل تسويقي هائل. السر ليس في الوصول، بل في "التحويل". نحتاج لربط هذه الملايين من المشاهدات بصفحة منتج يتم تحميلها في أقل من ثانيتين.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap -->
+        <section class="reveal-node">
+            <div class="glass-card p-12 md:p-16 relative">
+                <h2 class="text-4xl font-black mb-20 text-center">خارطة الطريق الاستراتيجية 🗺️</h2>
+                
+                <div class="relative space-y-20">
+                    <div class="roadmap-line"></div>
+
+                    <!-- Step 1 -->
+                    <div class="flex items-start gap-10 relative reveal-node">
+                        <div class="w-14 h-14 shrink-0 bg-white text-emerald-800 font-black flex items-center justify-center rounded-2xl text-2xl shadow-xl z-10">1</div>
+                        <div>
+                            <h4 class="text-2xl font-black mb-3 text-emerald-300">الهجوم التقني</h4>
+                            <p class="text-lg opacity-70">إصلاح مشاكل CLS وضغط ملفات الـ CSS والبرمجيات لرفع سرعة الجوال فوراً.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex items-start gap-10 relative reveal-node" style="transition-delay: 0.1s;">
+                        <div class="w-14 h-14 shrink-0 bg-white text-emerald-800 font-black flex items-center justify-center rounded-2xl text-2xl shadow-xl z-10">2</div>
+                        <div>
+                            <h4 class="text-2xl font-black mb-3 text-emerald-300">تحسين الظهور (SEO)</h4>
+                            <p class="text-lg opacity-70">إعادة كتابة عناوين H1 ووصف الميتا بكلمات مفتاحية ذات نية شراء عالية.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex items-start gap-10 relative reveal-node" style="transition-delay: 0.2s;">
+                        <div class="w-14 h-14 shrink-0 bg-white text-emerald-800 font-black flex items-center justify-center rounded-2xl text-2xl shadow-xl z-10">3</div>
+                        <div>
+                            <h4 class="text-2xl font-black mb-3 text-emerald-300">تكتيك تحويل الـ TikTok</h4>
+                            <p class="text-lg opacity-70">تصميم Landing Pages فائقة السرعة مخصصة للمنتجات الأكثر رواجاً على المنصة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-6xl mx-auto mt-40 pb-20 text-center reveal-node">
+        <div class="logo-box mb-8 w-24 h-24 border-2">
+            <img src="https://i.ibb.co/wZFBB0zZ/file.jpg" alt="Ryfaq Logo Footer" class="w-full h-full object-cover">
+        </div>
+        <h3 class="text-2xl font-black mb-2">Ryfaq Agency</h3>
+        <p class="text-white/50">شريككم في النمو الرقمي المتسارع</p>
+        <div class="mt-10 pt-10 border-t border-white/10 opacity-40 text-sm">
+            جميع الحقوق محفوظة لدى **Ryfaq agency** © 2026
+        </div>
+    </footer>
+
+    <script>
+        // Chart.js Setup
+        Chart.defaults.color = 'rgba(255,255,255,0.7)';
+        Chart.defaults.font.family = 'Cairo';
+
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: 'rgba(0,0,0,0.8)',
+                    titleFont: { size: 14, weight: 'bold' },
+                    bodyFont: { size: 13 },
+                    padding: 12,
+                    displayColors: false,
+                    callbacks: {
+                        title: (items) => items[0].label.replaceAll(',', ' ')
+                    }
+                }
+            },
+            scales: {
+                x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+                y: { grid: { color: 'rgba(255,255,255,0.05)' }, beginAtZero: true }
+            }
+        };
+
+        // 1. Performance Doughnut
+        new Chart(document.getElementById('perfChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['الأداء الحالي', 'الفجوة'],
+                datasets: [{
+                    data: [51, 49],
+                    backgroundColor: ['#F59E0B', 'rgba(255,255,255,0.1)'],
+                    borderWidth: 0,
+                    circumference: 180,
+                    rotation: -90
+                }]
+            },
+            options: {
+                ...chartOptions,
+                plugins: { ...chartOptions.plugins, tooltip: { enabled: false } }
+            },
+            plugins: [{
+                beforeDraw: (chart) => {
+                    let { ctx, width, height } = chart;
+                    ctx.restore();
+                    ctx.font = "bold 2.5rem Cairo";
+                    ctx.fillStyle = "white";
+                    ctx.textBaseline = "middle";
+                    let text = "51%", x = Math.round((width - ctx.measureText(text).width) / 2), y = height / 1.3;
+                    ctx.fillText(text, x, y);
+                    ctx.save();
+                }
+            }]
+        });
+
+        // 2. Web Vitals
+        new Chart(document.getElementById('vitalsChart'), {
+            type: 'bar',
+            data: {
+                labels: [['FCP', '(3.0s)'], ['LCP', '(4.2s)'], ['Speed Index', '(6.4s)']],
+                datasets: [{
+                    data: [3.0, 4.2, 6.4],
+                    backgroundColor: ['#F59E0B', '#EF4444', '#EF4444'],
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                ...chartOptions,
+                indexAxis: 'y'
+            }
+        });
+
+        // 3. Bounce Rate
+        new Chart(document.getElementById('bounceChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['ارتداد', 'بقاء'],
+                datasets: [{
+                    data: [32.76, 67.24],
+                    backgroundColor: ['rgba(255,255,255,0.1)', '#10B981'],
+                    borderWidth: 0
+                }]
+            },
+            options: { ...chartOptions, cutout: '85%' }
+        });
+
+        // 4. Followers
+        new Chart(document.getElementById('socialFollowers'), {
+            type: 'bar',
+            data: {
+                labels: ['Instagram', 'TikTok'],
+                datasets: [{
+                    data: [18371, 34400],
+                    backgroundColor: ['#C13584', '#ffffff'],
+                    borderRadius: 12
+                }]
+            },
+            options: chartOptions
+        });
+
+        // 5. Engagement
+        new Chart(document.getElementById('socialEngagement'), {
+            type: 'bar',
+            data: {
+                labels: ['Insta (Avg)', 'TikTok (Total)'],
+                datasets: [{
+                    data: [6, 718600],
+                    backgroundColor: ['#E1306C', '#D946EF'],
+                    borderRadius: 12
+                }]
+            },
+            options: {
+                ...chartOptions,
+                scales: { ...chartOptions.scales, x: { type: 'logarithmic' } }
+            }
+        });
+
+        // Intersection Observer for Motion
+        const observerOptions = { threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // If has counter
+                    const counters = entry.target.querySelectorAll('.counter-value');
+                    counters.forEach(animateCounter);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-node').forEach(node => observer.observe(node));
+
+        // Number Counter Animation
+        function animateCounter(el) {
+            const target = +el.getAttribute('data-target');
+            const speed = 100;
+            const inc = target / speed;
+            let count = 0;
+
+            const update = () => {
+                count += inc;
+                if (count < target) {
+                    el.innerText = Math.ceil(count).toLocaleString();
+                    setTimeout(update, 15);
+                } else {
+                    el.innerText = target.toLocaleString();
+                }
+            };
+            update();
+        }
+    </script>
+</body>
+</html>
